@@ -1,7 +1,4 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Centralized JSON-LD Structured Data
-// Follows schema.org specifications for Person, WebSite, and CreativeWork
-// ─────────────────────────────────────────────────────────────────────────────
+// Centralized JSON-LD Structured Data — schema.org specifications
 
 const BASE_URL = "https://shashidhar-portfolio.netlify.app";
 
@@ -17,8 +14,6 @@ export const personSchema = {
     description:
         "Full Stack Developer with 4+ years of experience specializing in MERN & MEVN stack. Frontend Lead for enterprise Warehouse Management Systems. Open source contributor publishing tools on NPM.",
     url: BASE_URL,
-    email: "shashidharnaik8@gmail.com",
-    telephone: "+91-9119437320",
     image: `${BASE_URL}/portfolio_hero_section.png`,
     address: {
         "@type": "PostalAddress",
@@ -73,14 +68,6 @@ export const websiteSchema = {
     inLanguage: "en-US",
     author: {
         "@id": `${BASE_URL}/#person`,
-    },
-    potentialAction: {
-        "@type": "SearchAction",
-        target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${BASE_URL}/?q={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
     },
 };
 
@@ -218,36 +205,4 @@ export const projectsSchema = {
             },
         },
     ],
-};
-
-// ── 4. Breadcrumb Schema ──────────────────────────────────────────────────────
-export const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": BASE_URL
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": `${BASE_URL}/#about`
-        },
-        {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Experience",
-            "item": `${BASE_URL}/#experience`
-        },
-        {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Projects",
-            "item": `${BASE_URL}/#projects`
-        }
-    ]
 };

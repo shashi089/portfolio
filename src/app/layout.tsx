@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { personSchema, websiteSchema, projectsSchema, breadcrumbSchema } from "@/lib/jsonld";
+import { personSchema, websiteSchema, projectsSchema } from "@/lib/jsonld";
 
 const inter = Inter({
   subsets: ["latin"],
-  display: "swap",        // Prevent render-blocking — improves LCP
+  display: "swap",
   preload: true,
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Site-wide Metadata (Next.js Metadata API)
-// ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   metadataBase: new URL("https://shashidhar-portfolio.netlify.app"),
   referrer: 'origin-when-cross-origin',
@@ -24,18 +21,15 @@ export const metadata: Metadata = {
     "Portfolio of Shashidhar Naik — Software Engineer II with 4+ years building scalable enterprise web apps. Expert in React, Next.js, Node.js, TypeScript, and MERN/MEVN stack. Open source contributor.",
 
   keywords: [
-    // Identity
     "Shashidhar Naik",
     "Shashidhar Naik Portfolio",
     "shashidhar developer",
-    // Role keywords
     "Software Engineer II",
     "Full Stack Developer",
     "Full Stack Developer Portfolio",
     "Frontend Lead",
     "JavaScript Engineer",
     "JavaScript Developer",
-    // Tech keywords
     "React Developer",
     "React.js Developer",
     "Next.js Developer",
@@ -45,15 +39,12 @@ export const metadata: Metadata = {
     "MEVN Stack Developer",
     "Vue.js Developer",
     "Python Developer",
-    // Domain
     "Warehouse Management System Developer",
     "Enterprise Web Application Developer",
     "Open Source Developer",
     "NPM Package Author",
-    // Location
     "Software Engineer Bangalore",
     "Web Developer India",
-    // Portfolio type
     "Developer Portfolio",
     "Web Application Portfolio",
     "Software Engineer Portfolio India",
@@ -73,12 +64,10 @@ export const metadata: Metadata = {
     telephone: false,
   },
 
-  // ── Canonical ──────────────────────────────────────────────────────────────
   alternates: {
     canonical: "/",
   },
 
-  // ── Robots ────────────────────────────────────────────────────────────────
   robots: {
     index: true,
     follow: true,
@@ -93,10 +82,7 @@ export const metadata: Metadata = {
 
   // ── Open Graph ────────────────────────────────────────────────────────────
   openGraph: {
-    type: "profile",
-    firstName: "Shashidhar",
-    lastName: "Naik",
-    username: "shashi089",
+    type: "website",
     title: "Shashidhar Naik | Full Stack Developer Portfolio",
     description:
       "Software Engineer II with 4+ years of experience. React, Next.js, Node.js, TypeScript. Frontend Lead for enterprise Warehouse Management System. Open source contributor.",
@@ -126,8 +112,6 @@ export const metadata: Metadata = {
         alt: "Shashidhar Naik Portfolio Preview",
       },
     ],
-    creator: "@shashidhar_dev",
-    site: "@shashidhar_dev",
   },
 
   // ── Icons ─────────────────────────────────────────────────────────────────
@@ -137,23 +121,18 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", type: "image/x-icon" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 
-  // ── Manifest ──────────────────────────────────────────────────────────────
   manifest: "/manifest.json",
 
-  // ── Theme ─────────────────────────────────────────────────────────────────
   other: {
-    "theme-color": "#0f172a",       // slate-950 — matches page background
+    "theme-color": "#0f172a",
     "color-scheme": "dark",
     "msapplication-TileColor": "#0f172a",
   },
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Root Layout
-// ─────────────────────────────────────────────────────────────────────────────
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -162,25 +141,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        {/* ── Font Performance: Preconnect to Google Fonts ── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* ── Preload OG Image for fast LCP ── */}
-        <link
-          rel="preload"
-          as="image"
-          href="/portfolio_hero_section.png"
-          type="image/png"
-        />
-
-        {/* ── Theme color (supported by Chrome/Android) ── */}
+        {/* ── Theme color (Chrome/Android) ── */}
         <meta name="theme-color" content="#0f172a" />
         <meta name="color-scheme" content="dark" />
-
-        {/* ── Geo / Location signals ── */}
-        <meta name="geo.region" content="IN-KA" />
-        <meta name="geo.placename" content="Bangalore" />
 
         {/* ── JSON-LD: Person Schema ── */}
         <script
@@ -198,12 +161,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
-        />
-
-        {/* ── JSON-LD: Breadcrumb Schema ── */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       </head>
       <body className={`${inter.className} antialiased`}>

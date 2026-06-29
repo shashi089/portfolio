@@ -6,7 +6,7 @@
 [![Next.js](https://img.shields.io/badge/Framework-Next.js%2016-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS%204-06B6D4?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
 
-A premium, SEO-optimized portfolio website for **Shashidhar Naik**, a Senior Software Engineer specializing in building scalable enterprise web applications with the **MERN** (MongoDB, Express, React, Node.js) and **MEVN** (Vue.js instead of React) stacks. This portfolio showcases professional experience, open-source contributions, and expertise in modern web technologies including Next.js, TypeScript, and React.
+A premium, SEO-optimized portfolio website for **Shashidhar Naik**, a Software Engineer II specializing in building scalable enterprise web applications with the **MERN** (MongoDB, Express, React, Node.js) and **MEVN** (Vue.js instead of React) stacks. This portfolio showcases professional experience, open-source contributions, and expertise in modern web technologies including Next.js, TypeScript, and React.
 
 ---
 
@@ -31,7 +31,7 @@ As a **Software Engineer II** at Cymbeline Innovation Pvt. Ltd, I lead frontend 
 ## ✨ Standout Features
 
 - **🤖 AI Portfolio Assistant**: A custom-built chatbot that answers professional inquiries about my background, skills, and experience.
-- **📦 Open Source Contributions**: Published NPM packages including `qrlayout-core`, `qrlayout-ui`, and `env-drift-check` with 5,000+ total downloads.
+- **📦 Open Source Contributions**: Published NPM packages including `qrlayout-core`, `qrlayout-ui`, and `env-drift-check` with 6,000+ total downloads.
 - **⚡ Blazing Fast Performance**: Built using Next.js 16 App Router and optimized for high Core Web Vitals scores.
 - **🔍 Deep SEO Integration**: Implemented JSON-LD structured data, metadata for social sharing (OG/Twitter cards), sitemap, and semantic HTML for search engine discoverability.
 - **💎 Premium UI/UX**: Features glassmorphism, responsive timelines, interactive project galleries, and smooth Framer Motion animations.
@@ -58,11 +58,11 @@ I actively contribute to the developer community through open-source NPM package
 
 | Package | Description | Downloads | NPM Link |
 | :--- | :--- | :--- | :--- |
-| **qrlayout-core** | Core logic library for QR layout generation with TypeScript | 2,300+ | [View Package](https://www.npmjs.com/package/qrlayout-core) |
-| **qrlayout-ui** | Framework-agnostic UI components for QR layout designer | 1,400+ | [View Package](https://www.npmjs.com/package/qrlayout-ui) |
-| **env-drift-check** | CLI tool to detect drift between .env files | 1,300+ | [View Package](https://www.npmjs.com/package/env-drift-check) |
+| **qrlayout-core** | Core logic library for QR layout generation with TypeScript | 2,700+ | [View Package](https://www.npmjs.com/package/qrlayout-core) |
+| **qrlayout-ui** | Framework-agnostic UI components for QR layout designer | 1,800+ | [View Package](https://www.npmjs.com/package/qrlayout-ui) |
+| **env-drift-check** | CLI tool to detect drift between .env files | 1,600+ | [View Package](https://www.npmjs.com/package/env-drift-check) |
 
-**Total Downloads**: 5,000+ across all packages  
+**Total Downloads**: 6,000+ across all packages  
 
 
 ---
