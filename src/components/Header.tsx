@@ -29,11 +29,10 @@ const Header = () => {
 
     return (
         <header
-            className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass shadow-lg py-4' : 'bg-transparent py-6'
-                }`}
+            className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'py-4 shadow-lg' : 'py-6'} ${isOpen ? 'bg-slate-950' : scrolled ? 'glass' : 'bg-transparent'}`}
         >
             <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-                <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo(0, 0)} role="link" aria-label="Go to top of page">
+                <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} role="link" aria-label="Go to top of page">
                     <Code2 className="text-violet-500 w-8 h-8" />
                     <span className="text-xl font-bold tracking-tight">Shashidhar<span className="text-violet-500">.</span></span>
                 </div>
@@ -48,7 +47,7 @@ const Header = () => {
                             smooth={true}
                             duration={500}
                             spy={true}
-                            offset={-100}
+                            offset={-64}
                             className="text-slate-300 hover:text-violet-400 cursor-pointer text-sm font-medium transition-colors"
                             activeClass="text-violet-400 font-semibold"
                         >
@@ -78,7 +77,7 @@ const Header = () => {
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
-                            className="absolute top-full left-0 w-full glass border-t border-slate-800 p-4 md:hidden flex flex-col gap-4 shadow-xl"
+                            className="absolute top-full left-0 w-full bg-slate-950 border-y border-slate-800 p-4 md:hidden flex flex-col gap-4 shadow-xl"
                         >
                             {navLinks.map((link) => (
                                 <Link
@@ -87,7 +86,7 @@ const Header = () => {
                                     href={`#${link.to}`}
                                     smooth={true}
                                     duration={500}
-                                    offset={-100}
+                                    offset={-64}
                                     className="text-slate-300 hover:text-violet-400 cursor-pointer block py-2 text-center"
                                     onClick={() => setIsOpen(false)}
                                 >

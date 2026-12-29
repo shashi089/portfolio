@@ -32,7 +32,7 @@ const Hero = () => {
                     </p>
 
                     <div className="flex flex-wrap gap-4 mb-10">
-                        <Link to="projects" smooth={true} offset={-100} className="px-8 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-lg font-medium transition-all shadow-lg shadow-violet-600/20 cursor-pointer">
+                        <Link to="projects" smooth={true} offset={-64} className="px-8 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-lg font-medium transition-all shadow-lg shadow-violet-600/20 cursor-pointer">
                             View Work
                         </Link>
                         <a href="/Shashidhar_Naik_2025.pdf" download className="px-8 py-3 border border-slate-700 hover:border-violet-500 hover:text-violet-400 text-slate-300 rounded-lg font-medium transition-all flex items-center gap-2 group">

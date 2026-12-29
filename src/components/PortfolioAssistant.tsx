@@ -529,7 +529,7 @@ const PortfolioAssistant = () => {
                             </button>
                         </div>
 
-                        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
+                        <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-4 scrollbar-thin">
                             {messages.map((msg) => (
                                 <motion.div
                                     initial={{ opacity: 0, y: 10 }}

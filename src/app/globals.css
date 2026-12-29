@@ -11,7 +11,9 @@
 
 @layer base {
     html {
-        scroll-behavior: smooth;
+        /* No scroll-behavior: smooth here. react-scroll animates menu clicks, and the two fight each other. */
+        scroll-padding-top: 4rem;
+        scrollbar-color: #334155 #020617;
     }
 
     body {
@@ -20,6 +22,15 @@
 }
 
 @layer utilities {
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: #334155 transparent;
+    }
+
+    .scrollbar-none {
+        scrollbar-width: none;
+    }
+
     .glass {
         @apply backdrop-blur-md bg-slate-900/50 border border-slate-800/50;
     }

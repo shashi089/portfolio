@@ -141,7 +141,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         {/* ── Theme color (Chrome/Android) ── */}
         <meta name="theme-color" content="#0f172a" />
