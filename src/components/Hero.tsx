@@ -24,8 +24,11 @@ const Hero = () => {
                         Hi, I'm <br />
                         <span className="text-gradient">Shashidhar Naik</span>
                     </h1>
+                    <p className="text-xl md:text-2xl font-semibold text-slate-200 mb-4">
+                        Full Stack Developer in Bangalore, India
+                    </p>
                     <p className="text-xl text-slate-400 mb-8 max-w-lg leading-relaxed">
-                        Software Engineer II specializing in building scalable enterprise web applications with the <span className="text-violet-400 font-semibold">MERN</span> & <span className="text-pink-400 font-semibold">MEVN</span> stacks.
+                        Software Engineer II specializing in building scalable enterprise web applications with the <span className="text-violet-400 font-semibold">MERN</span> & <span className="text-pink-400 font-semibold">MEVN</span> stacks, plus Svelte and SvelteKit.
                     </p>
 
                     <div className="flex flex-wrap gap-4 mb-10">
@@ -88,10 +91,10 @@ const Hero = () => {
                                 <span className="text-slate-500">role:</span> <span className="text-green-400">'MERN/MEVN Stack Developer'</span>,
                             </div>
                             <div className="pl-6">
-                                <span className="text-slate-500">experience:</span> <span className="text-orange-400">4+</span>,
+                                <span className="text-slate-500">experience:</span> <span className="text-orange-400">5+</span>,
                             </div>
                             <div className="pl-6">
-                                <span className="text-slate-500">skills:</span> <span className="text-yellow-400">['React','Javascript','Nuxt Js', 'Node Js', 'Express Js','TypeScript', 'MongoDB', 'PostgreSQL']</span>,
+                                <span className="text-slate-500">skills:</span> <span className="text-yellow-400">['React','Javascript','Nuxt Js', 'Svelte', 'Node Js', 'Express Js','TypeScript', 'MongoDB', 'PostgreSQL']</span>,
                             </div>
                             <div className="pl-6">
                                 <span className="text-slate-500">currentFocus:</span> <span className="text-green-400">'Enterprise IIOT Solutions'</span>

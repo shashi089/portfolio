@@ -91,7 +91,22 @@ const Projects = () => {
             ],
             tags: ["React.js", "Bootstrap", "Node.js", "Express", "MongoDB"]
         },
-
+        {
+            title: "Data Viz Charts",
+            role: "Creator — Open Source",
+            desc: "SvelteKit app that turns CSV and Excel files into interactive charts in the browser.",
+            fullDesc: [
+                "Built with SvelteKit, Svelte 5, TypeScript, and Tailwind CSS.",
+                "Supports 12 chart types powered by ApexCharts, with export to SVG, PNG, and PDF.",
+                "Includes a data table with search, sorting, filtering, and pagination.",
+                "Processes files entirely in the browser, so no data is stored on a server."
+            ],
+            tags: ["Svelte", "SvelteKit", "TypeScript", "Tailwind CSS"],
+            links: [
+                { label: "Live App", url: "https://data-viz-charts.netlify.app/" },
+                { label: "GitHub", url: "https://github.com/shashi089/data-viz-charts" }
+            ]
+        },
     ];
 
     return (
@@ -132,6 +147,11 @@ const Projects = () => {
                                     {project.desc}
                                 </p>
 
+                                {/* Same text the details modal shows; the modal only mounts on click, so this keeps it in the static HTML */}
+                                <ul hidden>
+                                    {project.fullDesc?.map((item, i) => <li key={i}>{item}</li>)}
+                                </ul>
+
                                 <div className="flex flex-wrap gap-2 mb-6 mt-auto">
                                     {project.tags.map((tag, i) => (
                                         <span key={i} className="flex items-center gap-1 text-xs px-2 py-1 bg-slate-900 text-slate-300 rounded border border-slate-700">
@@ -171,6 +191,7 @@ const Projects = () => {
                             >
                                 <button
                                     onClick={() => setSelectedProject(null)}
+                                    aria-label="Close project details"
                                     className="absolute top-4 right-4 p-2 bg-slate-800 rounded-full hover:bg-slate-700 transition-colors"
                                 >
                                     <X className="w-5 h-5 text-slate-400" />

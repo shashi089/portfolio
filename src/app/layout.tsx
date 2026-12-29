@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { personSchema, websiteSchema, projectsSchema } from "@/lib/jsonld";
+import { personSchema, websiteSchema, profilePageSchema, projectsSchema } from "@/lib/jsonld";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   referrer: 'origin-when-cross-origin',
 
   title: {
-    default: "Shashidhar Naik | Full Stack Developer — React, Node.js, Next.js",
+    default: "Shashidhar Naik | Full Stack React & Node.js Developer, Bangalore",
     template: "%s | Shashidhar Naik",
   },
   description:
-    "Portfolio of Shashidhar Naik — Software Engineer II with 4+ years building scalable enterprise web apps. Expert in React, Next.js, Node.js, TypeScript, and MERN/MEVN stack. Open source contributor.",
+    "Shashidhar Naik is a Full Stack Developer in Bangalore with 5+ years building enterprise web apps in React, Node.js, TypeScript, Vue and Svelte.",
 
   keywords: [
     "Shashidhar Naik",
@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     "MERN Stack Developer",
     "MEVN Stack Developer",
     "Vue.js Developer",
+    "Svelte Developer",
+    "SvelteKit Developer",
+    "Full Stack Developer Bangalore",
+    "React Developer Bangalore",
     "Python Developer",
     "Warehouse Management System Developer",
     "Enterprise Web Application Developer",
@@ -85,13 +89,13 @@ export const metadata: Metadata = {
     type: "website",
     title: "Shashidhar Naik | Full Stack Developer Portfolio",
     description:
-      "Software Engineer II with 4+ years of experience. React, Next.js, Node.js, TypeScript. Frontend Lead for enterprise Warehouse Management System. Open source contributor.",
+      "Software Engineer II with 5+ years of experience. React, Next.js, Node.js, TypeScript. Frontend Lead for enterprise Warehouse Management System. Open source contributor.",
     url: "https://shashidhar-portfolio.netlify.app",
     siteName: "Shashidhar Naik Portfolio",
     locale: "en_US",
     images: [
       {
-        url: "/portfolio_hero_section.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Shashidhar Naik — Full Stack Developer Portfolio Preview",
@@ -108,7 +112,7 @@ export const metadata: Metadata = {
       "Software Engineer II specializing in scalable enterprise web apps. Expert in MERN/MEVN stack and open source tools.",
     images: [
       {
-        url: "/portfolio_hero_section.png",
+        url: "/og-image.png",
         alt: "Shashidhar Naik Portfolio Preview",
       },
     ],
@@ -117,8 +121,8 @@ export const metadata: Metadata = {
   // ── Icons ─────────────────────────────────────────────────────────────────
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon.ico", sizes: "48x48 32x32 16x16", type: "image/x-icon" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -127,8 +131,6 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 
   other: {
-    "theme-color": "#0f172a",
-    "color-scheme": "dark",
     "msapplication-TileColor": "#0f172a",
   },
 };
@@ -155,6 +157,12 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+
+        {/* ── JSON-LD: ProfilePage Schema ── */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
         />
 
         {/* ── JSON-LD: Projects ItemList Schema ── */}

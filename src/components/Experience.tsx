@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { Calendar, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -14,15 +14,19 @@ const Experience = () => {
     const jobs = [
         {
             role: "Software Engineer II",
-            company: "Cymbeline Innovation Pvt. Ltd (Client: Panasonic)",
+            company: "Cymbeline Innovation Pvt. Ltd",
             period: "Feb 2025 - Present",
-            tech: ["React.js", "TypeScript", "Material UI"],
+            tech: ["React.js", "JavaScript", "Material UI", "SvelteKit", "TypeScript", "Node.js", "Express.js", "RBAC"],
             points: [
                 "Working as Software Engineer II and Frontend Lead on an enterprise Warehouse Management System (WMS).",
-                "Own frontend delivery using React.js, TypeScript, and Material UI.",
+                "Own WMS frontend delivery using React.js, JavaScript, and Material UI.",
+                "Develop a smart manufacturing application, including Quality Gate, with SvelteKit, TypeScript, Node.js, and Express.js.",
+                "Build QR and laser-scanner workflows for receiving, picking, verification, and issuance.",
+                "Deliver configurable QR label generation, printing, and quantity splitting for inventory, storage, and kit bins.",
+                "Develop quality inspection flows with accept, reject, and hold quantities, plus bulk uploads for items, storage, and docks.",
+                "Build smart factory screens for parameter analytics, machine thresholds, and workflow configuration.",
                 "Lead feature planning and execution, ensuring on-time delivery within sprint timelines.",
-                "Assign tasks to junior developers based on team lead guidance and feature complexity.",
-                "Actively track progress, follow up with team members, and resolve blockers.",
+                "Assign tasks to junior developers, track progress, and resolve blockers.",
                 "Collaborate with business stakeholders to gather requirements, take feedback, and refine workflows.",
                 "Conduct technical discussions with team lead and developers to decide optimal UI and architectural approaches.",
                 "Develop reusable, scalable UI components improving consistency and maintainability.",
@@ -34,7 +38,7 @@ const Experience = () => {
             role: "Software Engineer I",
             company: "Cymbeline Innovation Pvt. Ltd",
             period: "Feb 2024 - Jan 2025",
-            tech: ["React.js", "Node.js", "MongoDB", "Express", "PostgreSQL"],
+            tech: ["React.js", "TypeScript", "Material UI", "Node.js", "Express.js", "MongoDB", "PostgreSQL"],
             points: [
                 "Contributed as a Software Engineer I on Stock Automation and early-phase WMS feature development.",
                 "Developed frontend modules using React.js, TypeScript, and Material UI.",
@@ -49,7 +53,7 @@ const Experience = () => {
             role: "Software Developer",
             company: "Flyers Soft Pvt. Ltd",
             period: "Jan 2023 - Jan 2024",
-            tech: ["React.js", "Nuxt.js", "Vuetify", "Bootstrap"],
+            tech: ["React.js", "Nuxt.js", "TypeScript", "Material UI", "Vuetify", "Bootstrap", "Node.js", "Express.js", "MongoDB"],
             points: [
                 "Delivered frontend-heavy features using React.js, Nuxt.js, Vuetify, and Bootstrap.",
                 "Developed REST APIs using Node.js, Express.js, and TypeScript.",
@@ -62,7 +66,7 @@ const Experience = () => {
             role: "Software Developer",
             company: "Triofi Technologies Pvt. Ltd",
             period: "Dec 2021 - Dec 2022",
-            tech: ["React.js", "Node.js", "TypeScript"],
+            tech: ["React.js", "TypeScript", "Node.js", "Express.js", "MongoDB"],
             points: [
                 "Developed reusable React components and frontend modules.",
                 "Built backend CRUD APIs using Node.js, Express, and TypeScript.",
@@ -72,8 +76,8 @@ const Experience = () => {
             ],
         },
         {
-            role: "Assistant Team lead",
-            company: "Vindhya e-infomedia pvt ltd",
+            role: "Assistant Team Lead",
+            company: "Vindhya e-Infomedia Pvt. Ltd",
             period: "Jan 2019 - Dec 2020",
             tech: ["Networking", "Router configuration"],
             points: [
@@ -152,8 +156,12 @@ const Experience = () => {
                                     ))}
                                 </div>
 
-                                {/* Always visible brief or first item? No, let's just toggle the list */}
-                                <div className="flex items-center gap-2 text-sm text-slate-400 font-medium mt-2">
+                                {/* Clicks bubble to the card, which owns the toggle */}
+                                <button
+                                    type="button"
+                                    aria-expanded={expandedIndex === index}
+                                    className="flex items-center gap-2 text-sm text-slate-400 font-medium mt-2 cursor-pointer"
+                                >
                                     {expandedIndex === index ? (
                                         <>
                                             Hide Responsibilities <ChevronUp className="w-4 h-4" />
@@ -163,30 +171,27 @@ const Experience = () => {
                                             View Responsibilities <ChevronDown className="w-4 h-4" />
                                         </>
                                     )}
-                                </div>
+                                </button>
 
-                                <AnimatePresence>
-                                    {expandedIndex === index && (
-                                        <motion.div
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{ height: "auto", opacity: 1 }}
-                                            exit={{ height: 0, opacity: 0 }}
-                                            className="overflow-hidden"
-                                        >
-                                            <ul className="mt-4 space-y-3 pt-4 border-t border-slate-700/50">
-                                                {job.points.map((point, i) => (
-                                                    <li
-                                                        key={i}
-                                                        className="flex items-start gap-3 text-slate-300 text-sm leading-relaxed"
-                                                    >
-                                                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
-                                                        <span>{point}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
+                                {/* Always rendered (collapsed via height) so the text is in the static HTML for search engines */}
+                                <motion.div
+                                    initial={false}
+                                    animate={expandedIndex === index ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                                    aria-hidden={expandedIndex !== index}
+                                    className="overflow-hidden"
+                                >
+                                    <ul className="mt-4 space-y-3 pt-4 border-t border-slate-700/50">
+                                        {job.points.map((point, i) => (
+                                            <li
+                                                key={i}
+                                                className="flex items-start gap-3 text-slate-300 text-sm leading-relaxed"
+                                            >
+                                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </motion.div>
                             </div>
                         </motion.div>
                     ))}

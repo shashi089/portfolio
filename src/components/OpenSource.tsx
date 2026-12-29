@@ -17,8 +17,8 @@ const OpenSource = () => {
             url: "https://www.npmjs.com/package/qrlayout-core",
             tags: ["TypeScript", "QR Code", "Layout Engine"],
             created: "2025-12-31",
-            repo: "shashi089/qr-code-layout-generate-tool",
-            defaultStats: { downloads: "2,366", stars: "29" }
+            repo: "shashi089/qr-code-label-designer",
+            defaultStats: { downloads: "6,208", stars: "48" }
         },
         {
             name: "qrlayout-ui",
@@ -26,8 +26,8 @@ const OpenSource = () => {
             url: "https://www.npmjs.com/package/qrlayout-ui",
             tags: ["JavaScript", "Framework Agnostic", "UI Components"],
             created: "2026-01-08",
-            repo: "shashi089/qr-code-layout-generate-tool",
-            defaultStats: { downloads: "1,474", stars: "29" }
+            repo: "shashi089/qr-code-label-designer",
+            defaultStats: { downloads: "4,749", stars: "48" }
         },
         {
             name: "env-drift-check",
@@ -36,14 +36,14 @@ const OpenSource = () => {
             tags: ["CLI", "DevOps", "Config"],
             created: "2026-01-27",
             repo: "shashi089/env-drift-check",
-            defaultStats: { downloads: "1,338", stars: "14" }
+            defaultStats: { downloads: "3,681", stars: "18" }
         }
     ];
 
     const [stats, setStats] = useState<Record<string, PackageStat>>({
-        "qrlayout-core": { downloads: "2,366", stars: "29" },
-        "qrlayout-ui": { downloads: "1,474", stars: "29" },
-        "env-drift-check": { downloads: "1,338", stars: "14" }
+        "qrlayout-core": { downloads: "6,208", stars: "48" },
+        "qrlayout-ui": { downloads: "4,749", stars: "48" },
+        "env-drift-check": { downloads: "3,681", stars: "18" }
     });
 
     useEffect(() => {

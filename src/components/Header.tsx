@@ -44,6 +44,7 @@ const Header = () => {
                         <Link
                             key={link.name}
                             to={link.to}
+                            href={`#${link.to}`}
                             smooth={true}
                             duration={500}
                             spy={true}
@@ -83,6 +84,7 @@ const Header = () => {
                                 <Link
                                     key={link.name}
                                     to={link.to}
+                                    href={`#${link.to}`}
                                     smooth={true}
                                     duration={500}
                                     offset={-100}

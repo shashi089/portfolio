@@ -8,17 +8,17 @@ const About = () => {
         {
             category: "Frontend Development",
             icon: <Globe className="w-6 h-6 text-violet-400" />,
-            items: ["React.js", "Nuxt.js", "TypeScript", "JavaScript (ES6+)", "HTML5/CSS3", "Material UI", "Vuetify", "Bootstrap"]
+            items: ["React.js", "Next.js", "Vue.js", "Nuxt.js", "Svelte", "SvelteKit", "TypeScript", "JavaScript (ES6+)", "HTML5/CSS3", "Tailwind CSS", "Material UI", "Vuetify", "Bootstrap"]
         },
         {
             category: "Backend & APIs",
             icon: <Server className="w-6 h-6 text-pink-400" />,
-            items: ["Node.js", "Express.js", "RESTful APIs"]
+            items: ["Node.js", "Express.js", "Python (FastAPI)", "RESTful APIs"]
         },
         {
             category: "Database & Cloud",
             icon: <Database className="w-6 h-6 text-blue-400" />,
-            items: ["MongoDB", "Cron Jobs", "Deployment", "DevOps Basics"]
+            items: ["MongoDB", "PostgreSQL", "Cron Jobs", "Deployment", "DevOps Basics"]
         },
         {
             category: "Tools & Concepts",
@@ -39,7 +39,7 @@ const About = () => {
                 >
                     <h2 className="text-3xl md:text-4xl font-bold mb-6">About Me</h2>
                     <p className="text-lg text-slate-400 leading-relaxed">
-                        I am a <span className="text-violet-400 font-semibold">Software Engineer II</span> with 4+ years of experience in building scalable, enterprise-grade web applications.
+                        I am a <span className="text-violet-400 font-semibold">Software Engineer II</span> with 5+ years of experience in building scalable, enterprise-grade web applications.
                         Currently, I lead frontend delivery for a major <span className="text-pink-400">Warehouse Management System (WMS)</span>.
                         My journey includes transitioning from technical support to full-stack development, driven by a passion for solving complex problems through code.
                         Beyond my core work, I am an active open-source contributor, creating tools like <span className="text-violet-400">qrlayout</span> to empower other developers.

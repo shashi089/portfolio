@@ -18,7 +18,7 @@ A premium, SEO-optimized portfolio website for **Shashidhar Naik**, a Software E
 
 ## 👨‍💻 Professional Summary
 
-As a **Software Engineer II** at Cymbeline Innovation Pvt. Ltd, I lead frontend development for high-impact projects like the **Warehouse Management System (WMS)** for clients like **Panasonic**. My focus is on creating high-performance, user-centric interfaces and architecting robust full-stack solutions.
+As a **Software Engineer II** at Cymbeline Innovation Pvt. Ltd, I lead frontend development for high-impact projects like the **Warehouse Management System (WMS)**. My focus is on creating high-performance, user-centric interfaces and architecting robust full-stack solutions.
 
 ### Key Expertise:
 - **Frontend Architecture**: React 19, Next.js 16, TypeScript, Tailwind CSS 4.
@@ -30,7 +30,7 @@ As a **Software Engineer II** at Cymbeline Innovation Pvt. Ltd, I lead frontend 
 
 ## ✨ Standout Features
 
-- **🤖 AI Portfolio Assistant**: A custom-built chatbot that answers professional inquiries about my background, skills, and experience.
+- **🤖 Portfolio Assistant**: A custom-built, rule-based chat widget that answers common questions about my background, skills, and experience.
 - **📦 Open Source Contributions**: Published NPM packages including `qrlayout-core`, `qrlayout-ui`, and `env-drift-check` with 6,000+ total downloads.
 - **⚡ Blazing Fast Performance**: Built using Next.js 16 App Router and optimized for high Core Web Vitals scores.
 - **🔍 Deep SEO Integration**: Implemented JSON-LD structured data, metadata for social sharing (OG/Twitter cards), sitemap, and semantic HTML for search engine discoverability.

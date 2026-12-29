@@ -12,7 +12,7 @@ export const personSchema = {
     familyName: "Naik",
     jobTitle: "Software Engineer II",
     description:
-        "Full Stack Developer with 4+ years of experience specializing in MERN & MEVN stack. Frontend Lead for enterprise Warehouse Management Systems. Open source contributor publishing tools on NPM.",
+        "Full Stack Developer with 5+ years of experience specializing in MERN & MEVN stack. Frontend Lead for enterprise Warehouse Management Systems. Open source contributor publishing tools on NPM.",
     url: BASE_URL,
     image: `${BASE_URL}/portfolio_hero_section.png`,
     address: {
@@ -35,6 +35,9 @@ export const personSchema = {
         "JavaScript",
         "Vue.js",
         "Nuxt.js",
+        "Svelte",
+        "SvelteKit",
+        "Tailwind CSS",
         "MongoDB",
         "PostgreSQL",
         "Python",
@@ -71,6 +74,17 @@ export const websiteSchema = {
     },
 };
 
+// ── ProfilePage Schema — tells Google this page is about one person ────────────
+export const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${BASE_URL}/#profilepage`,
+    url: BASE_URL,
+    name: "Shashidhar Naik — Full Stack Developer",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    mainEntity: { "@id": `${BASE_URL}/#person`, "@type": "Person", name: "Shashidhar Naik" },
+};
+
 // ── 3. Projects — ItemList of CreativeWork ────────────────────────────────────
 export const projectsSchema = {
     "@context": "https://schema.org",
@@ -79,7 +93,7 @@ export const projectsSchema = {
     name: "Shashidhar Naik's Software Projects",
     description:
         "A collection of enterprise-grade web applications and open-source tools built by Shashidhar Naik.",
-    numberOfItems: 6,
+    numberOfItems: 7,
     itemListElement: [
         {
             "@type": "ListItem",
@@ -88,20 +102,19 @@ export const projectsSchema = {
                 "@type": "CreativeWork",
                 name: "Warehouse Management System (WMS)",
                 description:
-                    "Enterprise IIoT solution for Panasonic managing inventory, storage IN/OUT, quality inspection, and BOM modules. Built with React, TypeScript, and Material UI.",
+                    "Enterprise IIoT solution managing inventory, storage IN/OUT, quality inspection, and BOM modules. Built with React, JavaScript, and Material UI.",
                 url: `${BASE_URL}/#projects`,
                 creator: { "@id": `${BASE_URL}/#person` },
                 keywords: [
                     "Warehouse Management System",
                     "WMS",
                     "React",
-                    "TypeScript",
+                    "JavaScript",
                     "Material UI",
                     "IIoT",
                     "Enterprise",
-                    "Panasonic",
                 ],
-                programmingLanguage: ["TypeScript", "JavaScript"],
+                programmingLanguage: ["JavaScript"],
             },
         },
         {
@@ -155,7 +168,7 @@ export const projectsSchema = {
                 description:
                     "Open-source NPM suite: qrlayout-core (logic engine) and qrlayout-ui (framework-agnostic UI components) for designing and printing QR labels.",
                 url: "https://qr-layout-designer.netlify.app/",
-                codeRepository: "https://github.com/shashi089/qr-code-layout-generate-tool",
+                codeRepository: "https://github.com/shashi089/qr-code-label-designer",
                 creator: { "@id": `${BASE_URL}/#person` },
                 keywords: [
                     "Open Source",
@@ -202,6 +215,22 @@ export const projectsSchema = {
                     "Express",
                 ],
                 programmingLanguage: ["JavaScript", "TypeScript"],
+            },
+        },
+        {
+            "@type": "ListItem",
+            position: 7,
+            item: {
+                "@type": "SoftwareSourceCode",
+                name: "Data Viz Charts",
+                description:
+                    "Open-source SvelteKit app that turns CSV and Excel files into interactive charts, processed entirely in the browser.",
+                url: "https://data-viz-charts.netlify.app/",
+                codeRepository: "https://github.com/shashi089/data-viz-charts",
+                creator: { "@id": `${BASE_URL}/#person` },
+                keywords: ["Svelte", "SvelteKit", "Tailwind CSS", "TypeScript", "ApexCharts", "Data Visualization"],
+                programmingLanguage: ["TypeScript"],
+                license: "https://opensource.org/licenses/MIT",
             },
         },
     ],

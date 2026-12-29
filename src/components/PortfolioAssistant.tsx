@@ -18,22 +18,26 @@ const experienceData = [
         company: "Cymbeline Innovation",
         role: "Software Engineer II",
         period: "Feb 2025 - Present",
-        aliases: ["software engineer ii", "cymbeline", "panasonic", "current", "latest", "wms lead", "frontend lead"],
+        aliases: ["software engineer ii", "cymbeline", "wms lead", "frontend lead"],
         points: [
-            "Currently serving as Frontend Lead on the enterprise Panasonic Warehouse Management System (WMS).",
-            "Own frontend delivery using React.js, TypeScript, and Material UI.",
+            "Currently serving as Frontend Lead on an enterprise Warehouse Management System (WMS).",
+            "Own WMS frontend delivery using React.js, JavaScript, and Material UI.",
+            "Develop a smart manufacturing application, including Quality Gate, with SvelteKit, TypeScript, Node.js, and Express.js.",
+            "Build QR and laser-scanner workflows for receiving, picking, verification, and issuance.",
+            "Deliver configurable QR label generation, printing, and quantity splitting for inventory, storage, and kit bins.",
+            "Develop quality inspection flows with accept, reject, and hold quantities, plus bulk uploads for items, storage, and docks.",
+            "Build smart factory screens for parameter analytics, machine thresholds, and workflow configuration.",
             "Lead feature planning and execution within sprint timelines, assign tasks to junior developers, and resolve blockers.",
             "Collaborate with business stakeholders to gather requirements and refine workflows.",
             "Implement role-based access control (RBAC) at the UI level.",
-            "Integrate frontend modules with backend REST APIs for inventory, storage, reporting, and dashboards.",
-            "Ensure 99.9% system reliability for critical warehouse operations."
+            "Integrate frontend modules with backend REST APIs for inventory, storage, reporting, and dashboards."
         ]
     },
     {
         company: "Cymbeline Innovation",
         role: "Software Engineer I",
         period: "Feb 2024 - Jan 2025",
-        aliases: ["software engineer i", "se1", "stock"],
+        aliases: ["software engineer i", "se1"],
         points: [
             "Contributed as Software Engineer I on Stock Automation and early-phase WMS feature development.",
             "Developed frontend modules using React.js, TypeScript, and Material UI.",
@@ -96,8 +100,8 @@ const projectData = [
     {
         title: "Warehouse Management System (WMS)",
         aliases: ["wms", "warehouse", "logistics", "inventory", "qr tracking"],
-        desc: "an enterprise-grade IIoT solution for Panasonic that manages inventory, storage IN/OUT, quality inspection, and BOM modules.",
-        tech: "React.js, TypeScript, Material UI, integrated with IIoT hardware and REST APIs",
+        desc: "an enterprise-grade IIoT solution that manages inventory, storage IN/OUT, quality inspection, and BOM modules.",
+        tech: "React.js, JavaScript, Material UI, integrated with IIoT hardware and REST APIs",
         highlights: [
             "Led frontend delivery for Inventory, Storage IN/OUT, Quality Inspection, and BOM modules.",
             "Implemented QR-based tracking and CSV bulk upload workflows.",
@@ -159,6 +163,16 @@ const projectData = [
             "Built backend for payroll processing and attendance tracking.",
             "Implemented secure authentication and role-based access."
         ]
+    },
+    {
+        title: "Data Viz Charts",
+        aliases: ["data viz", "data-viz", "charts", "csv", "excel"],
+        desc: "an open-source app that turns CSV and Excel files into interactive charts, processed entirely in the browser.",
+        tech: "SvelteKit, Svelte 5, TypeScript, Tailwind CSS, ApexCharts",
+        highlights: [
+            "Supports 12 chart types with export to SVG, PNG, and PDF.",
+            "Live app: https://data-viz-charts.netlify.app/"
+        ]
     }
 ];
 
@@ -168,27 +182,27 @@ const openSourceData = [
         aliases: ["qrlayout-core", "core library", "qr core"],
         desc: "A powerful core logic library for QR layout generation, handling complex calculations for sizing and positioning.",
         url: "https://www.npmjs.com/package/qrlayout-core",
-        stats: "2,700+ downloads"
+        stats: "6,200+ downloads"
     },
     {
         name: "qrlayout-ui",
         aliases: ["qrlayout-ui", "ui library", "qr ui"],
         desc: "A framework-agnostic UI component library for qrlayout-core. Works seamlessly with React, Vue, Angular, or Vanilla JS.",
         url: "https://www.npmjs.com/package/qrlayout-ui",
-        stats: "1,800+ downloads"
+        stats: "4,700+ downloads"
     },
     {
         name: "env-drift-check",
         aliases: ["env-drift-check", "envwise", "env cli", "dotenv check", "environment check"],
         desc: "A CLI tool to detect drift between .env.example / .env.template and your actual .env files, ensuring environment consistency across teams.",
         url: "https://www.npmjs.com/package/env-drift-check",
-        stats: "1,600+ downloads"
+        stats: "3,600+ downloads"
     }
 ];
 
 const skillsData = {
-    frontend: ["React.js", "Nuxt.js", "Vue.js", "TypeScript", "JavaScript (ES6+)", "HTML5/CSS3", "Material UI", "Vuetify", "Bootstrap"],
-    backend: ["Node.js", "Express.js", "RESTful APIs"],
+    frontend: ["React.js", "Next.js", "Vue.js", "Nuxt.js", "Svelte", "SvelteKit", "TypeScript", "JavaScript (ES6+)", "HTML5/CSS3", "Tailwind CSS", "Material UI", "Vuetify", "Bootstrap"],
+    backend: ["Node.js", "Express.js", "Python (FastAPI)", "RESTful APIs"],
     database: ["MongoDB", "PostgreSQL", "Cron Jobs", "Deployment", "DevOps Basics"],
     tools: ["Git/GitHub", "Postman", "VS Code", "Performance Optimization", "Scalable Architecture", "RBAC"]
 };
@@ -218,7 +232,7 @@ const nextMsgId = () => (++msgIdCounter).toString();
 // ── Inline markdown renderer ───────────────────────────────────────────────────
 function renderMarkdown(text: string) {
     const parts: React.ReactNode[] = [];
-    const regex = /\*\*(.+?)\*\*|\*(.+?)\*|\[(.+?)\]\((.+?)\)/g;
+    const regex = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
     let lastIndex = 0;
     let key = 0;
     let match: RegExpExecArray | null;
@@ -247,108 +261,130 @@ function renderMarkdown(text: string) {
     return parts;
 }
 
-// ── Response generator (outside component — uses only module-level data) ───────
-function generateResponse(input: string): string {
-    const lowerInput = input.toLowerCase();
+// ── Response generator helpers ────────────────────────────────────────────────
 
-    // ── Greetings ──────────────────────────────────────────────────────
-    if (lowerInput.match(/^(hi|hello|hey|greetings|howdy|sup|yo)[\s!?]*$/)) {
+const CONTACT_EMAIL = "shashidharnaik8@gmail.com";
+
+/** True if any term appears in q as a whole word or phrase (simple plurals allowed), so "hr" does not match "three". */
+function has(q: string, ...terms: string[]): boolean {
+    return terms.some(term => {
+        const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?<![a-z0-9])${escaped}(?:s|es)?(?![a-z0-9])`).test(q);
+    });
+}
+
+function matchAssistantQuestion(q: string): string | null {
+    if (/^(hi|hello|hey|greetings|howdy|sup|yo)[\s!?.]*$/.test(q))
         return "Hello! Great to have you here. I can tell you about Shashidhar's WMS expertise, his open-source packages, or his full work history. What would you like to know?";
-    }
 
-    // ── Identity ───────────────────────────────────────────────────────
-    if (lowerInput.includes('who are you') || lowerInput.includes('your name') || lowerInput.includes('about yourself') || lowerInput.includes('intro')) {
-        return "I'm Shashidhar's AI Portfolio Assistant! I can help you explore his 4+ years of professional experience, technical skills, projects, open-source contributions, and education. Try asking: 'What is your tech stack?', 'Tell me about WMS', or 'What open source packages have you built?'";
-    }
+    if (has(q, 'who are you', 'your name'))
+        return "I'm Shashidhar's Portfolio Assistant! I have ready answers about his 5+ years of professional experience, technical skills, projects, open-source contributions, and education. Try asking: 'What is your tech stack?', 'Tell me about WMS', or 'What open source packages have you built?'";
 
-    // ── About / Bio ────────────────────────────────────────────────────
-    if (lowerInput.includes('about') && (lowerInput.includes('shashi') || lowerInput.includes('you') || lowerInput.includes('yourself'))) {
-        return "Shashidhar is a **Software Engineer II** with 4+ years of experience building scalable, enterprise-grade web applications. He currently leads frontend delivery for the Panasonic WMS. His journey began in technical support before transitioning into full-stack development. He is also an active open-source contributor, having published **qrlayout-core**, **qrlayout-ui**, and **env-drift-check** on NPM.";
-    }
+    return null;
+}
 
-    // ── Open Source ────────────────────────────────────────────────────
-    if (lowerInput.includes('open source') || lowerInput.includes('npm') || lowerInput.includes('package') || lowerInput.includes('library') || lowerInput.includes('publish')) {
-        for (const pkg of openSourceData) {
-            if (pkg.aliases.some(a => lowerInput.includes(a))) {
-                return `**${pkg.name}**: ${pkg.desc} It has ${pkg.stats}. You can find it at: ${pkg.url}`;
-            }
-        }
-        const pkgList = openSourceData.map(p => `**${p.name}** (${p.stats})`).join(', ');
-        return `Shashidhar has published 3 open-source NPM packages: ${pkgList}. Ask about any one of them to learn more!`;
-    }
+// Common recruiter questions. Runs before the topic matchers because words like "hire" and "work" appear in both.
+function matchRecruiterQuestion(q: string): string | null {
+    if (/\bwhy\b.*\bhire\b/.test(q) || has(q, 'why you', 'strength', 'best at'))
+        return "You should hire Shashidhar because he brings a rare blend of **architectural vision** and hands-on execution. He doesn't just write code — he builds scalable, maintainable systems that drive business value, from leading enterprise WMS projects to publishing open-source tools used by the community. He's also a strong team player and mentor.";
 
-    // ── Specific Package ───────────────────────────────────────────────
-    for (const pkg of openSourceData) {
-        if (pkg.aliases.some(a => lowerInput.includes(a))) {
-            return `**${pkg.name}**: ${pkg.desc} It has ${pkg.stats}. Check it out at: ${pkg.url}`;
-        }
-    }
+    if (has(q, 'salary', 'salaries', 'ctc', 'compensation', 'notice period', 'remote', 'remotely', 'relocate', 'relocation', 'when can you join', 'when can you start'))
+        return `That's best discussed with Shashidhar directly. Please email him at ${CONTACT_EMAIL}.`;
 
-    // ── Specific Company / Experience ──────────────────────────────────
-    for (const exp of experienceData) {
-        if (exp.aliases.some(alias => lowerInput.includes(alias))) {
-            return `At **${exp.company}** as *${exp.role}* (${exp.period}): ${exp.points.join(" ")}`;
-        }
-    }
+    if (has(q, 'location', 'located', 'bangalore', 'bengaluru') || /\bwhere\b.*\b(based|live|from)\b/.test(q))
+        return "Shashidhar is based in **Bangalore, Karnataka, India**.";
 
-    // ── Specific Project ───────────────────────────────────────────────
-    for (const proj of projectData) {
-        if (proj.aliases.some(alias => lowerInput.includes(alias))) {
-            return `**${proj.title}** is ${proj.desc} Built using: ${proj.tech}. Key highlights: ${proj.highlights.join(" | ")}`;
-        }
-    }
+    if (/\b(current|currently|present|latest)\b.*\b(role|job|company|position|employer|work|working)\b/.test(q) || /\b(where|which company)\b.*\b(work|working)\b/.test(q))
+        return "Shashidhar is currently a **Software Engineer II** at **Cymbeline Innovation Pvt. Ltd**, since February 2025. He is the Frontend Lead on an enterprise Warehouse Management System (WMS) built with React, and also works on a smart manufacturing application built with SvelteKit, TypeScript, Node.js, and Express.js.";
 
-    // ── Broad: Experience / Career ─────────────────────────────────────
-    if (lowerInput.includes('experience') || lowerInput.includes('history') || lowerInput.includes('career') || lowerInput.includes('work') || lowerInput.includes('job') || lowerInput.includes('background')) {
-        return "Shashidhar has **4+ years** in software development. His career: **Software Engineer II** at Cymbeline Innovation (Feb 2025–Present) → **Software Engineer I** at Cymbeline (Feb 2024–Jan 2025) → **Software Developer** at Flyers Soft (2023–2024) → **Software Developer** at Triofi Technologies (2021–2022). Before that, he was an **Assistant Team Lead** at Vindhya e-infomedia (2019–2020) and a **Technical Support Engineer** at Microsys (2017–2018).";
-    }
+    return null;
+}
 
-    // ── Broad: Projects ────────────────────────────────────────────────
-    if (lowerInput.includes('project') || lowerInput.includes('built') || lowerInput.includes('portfolio') || lowerInput.includes('case study') || lowerInput.includes('work sample')) {
-        return "Shashidhar has built 6 major projects: 1) **Warehouse Management System (WMS)** – enterprise IIoT solution for Panasonic, 2) **Stock Automation Platform** – real-time trading system, 3) **IIoT Monitoring Dashboard** – machine health analytics, 4) **QR Layout Designer & Libraries** – open-source NPM tools, 5) **E-Commerce Application** – responsive shopping platform, 6) **HR Management System (HRMS)** – employee & payroll management. Which one would you like to explore?";
-    }
+function matchOpenSource(q: string): string | null {
+    if (!has(q, 'open source', 'open-source', 'opensource', 'npm', 'package', 'library', 'libraries', 'publish', 'published')) return null;
+    const pkg = openSourceData.find(p => has(q, ...p.aliases));
+    if (pkg) return `**${pkg.name}**: ${pkg.desc} It has ${pkg.stats}. You can find it at: ${pkg.url}`;
+    const pkgList = openSourceData.map(p => `**${p.name}** (${p.stats})`).join(', ');
+    return `Shashidhar has published ${openSourceData.length} open-source NPM packages: ${pkgList}. Ask about any one of them to learn more!`;
+}
 
-    // ── Skills / Tech Stack ────────────────────────────────────────────
-    if (lowerInput.includes('skill') || lowerInput.includes('tech') || lowerInput.includes('stack') || lowerInput.includes('language') || lowerInput.includes('framework') || lowerInput.includes('tool')) {
-        return `Shashidhar's full tech stack: **Frontend**: ${skillsData.frontend.join(', ')} | **Backend & APIs**: ${skillsData.backend.join(', ')} | **Database & Cloud**: ${skillsData.database.join(', ')} | **Tools & Concepts**: ${skillsData.tools.join(', ')}`;
-    }
+function matchSpecificEntity(q: string): string | null {
+    const pkg = openSourceData.find(p => has(q, ...p.aliases));
+    if (pkg) return `**${pkg.name}**: ${pkg.desc} It has ${pkg.stats}. Check it out at: ${pkg.url}`;
 
-    // ── Specific skill queries ─────────────────────────────────────────
-    if (lowerInput.includes('react')) return "Shashidhar has **4+ years** of React.js experience, building enterprise WMS modules, trading dashboards, and e-commerce platforms. He uses TypeScript and Material UI for type-safe, scalable interfaces.";
-    if (lowerInput.includes('vue') || lowerInput.includes('nuxt')) return "Shashidhar has worked with **Vue.js** (for the IIoT Monitoring Dashboard) and **Nuxt.js** (at Flyers Soft for SSR web applications). He also used Vuetify as a UI library.";
-    if (lowerInput.includes('python') || lowerInput.includes('fastapi')) return "Shashidhar works with **Python** and FastAPI for backend development, used in the Stock Automation Platform alongside Node.js and PostgreSQL.";
-    if (lowerInput.includes('node') || lowerInput.includes('express')) return "Shashidhar builds REST APIs with **Node.js** and **Express.js**, used across WMS, Stock Automation, HRMS, and other projects. He is comfortable with both JavaScript and TypeScript in the backend.";
-    if (lowerInput.includes('mongodb') || lowerInput.includes('database') || lowerInput.includes('postgresql')) return "Shashidhar works with **MongoDB** (used in WMS, Stock, HRMS projects) and **PostgreSQL** (used in the Stock Automation Platform). He designs schemas and integrates REST APIs with databases.";
-    if (lowerInput.includes('typescript')) return "**TypeScript** is one of Shashidhar's primary languages. He uses it for type-safe frontend development (React + MUI) and backend APIs (Node.js + Express), ensuring maintainable, scalable code.";
+    const exp = experienceData.find(e => has(q, ...e.aliases));
+    if (exp) return `At **${exp.company}** as *${exp.role}* (${exp.period}): ${exp.points.join(" ")}`;
 
-    // ── Education ──────────────────────────────────────────────────────
-    if (lowerInput.includes('education') || lowerInput.includes('degree') || lowerInput.includes('college') || lowerInput.includes('university') || lowerInput.includes('study') || lowerInput.includes('qualification')) {
+    const proj = projectData.find(p => has(q, ...p.aliases));
+    if (proj) return `**${proj.title}** is ${proj.desc} Built using: ${proj.tech}. Key highlights: ${proj.highlights.join(" | ")}`;
+
+    return null;
+}
+
+function matchSpecificSkill(q: string): string | null {
+    if (has(q, 'react', 'reactjs')) return "Shashidhar has **5+ years** of React.js experience, building enterprise WMS modules, trading dashboards, and e-commerce platforms. He uses TypeScript and Material UI for type-safe, scalable interfaces.";
+    if (has(q, 'sveltekit', 'svelte', 'sveltejs')) return "Shashidhar uses **SvelteKit** with TypeScript, Node.js, and Express.js on a smart manufacturing application in his current role. He also builds open-source apps with **Svelte 5**: his **Data Viz Charts** app turns CSV and Excel files into interactive charts: https://data-viz-charts.netlify.app/";
+    if (has(q, 'tailwind', 'tailwindcss')) return "Shashidhar uses **Tailwind CSS** for rapid, utility-first styling — including in his personal projects and this very portfolio.";
+    if (has(q, 'vue', 'vuejs', 'nuxt', 'nuxtjs')) return "Shashidhar has worked with **Vue.js** (for the IIoT Monitoring Dashboard) and **Nuxt.js** (at Flyers Soft for SSR web applications). He also used Vuetify as a UI library.";
+    if (has(q, 'python', 'fastapi')) return "Shashidhar works with **Python** and FastAPI for backend development, used in the Stock Automation Platform alongside Node.js and PostgreSQL.";
+    if (has(q, 'node', 'nodejs', 'express', 'expressjs')) return "Shashidhar builds REST APIs with **Node.js** and **Express.js**, used across WMS, Stock Automation, HRMS, and other projects. He is comfortable with both JavaScript and TypeScript in the backend.";
+    if (has(q, 'mongodb', 'mongo', 'database', 'postgresql', 'postgres')) return "Shashidhar works with **MongoDB** (used in WMS, Stock, HRMS projects) and **PostgreSQL** (used in the Stock Automation Platform). He designs schemas and integrates REST APIs with databases.";
+    if (has(q, 'typescript')) return "**TypeScript** is one of Shashidhar's primary languages. He uses it for type-safe frontend development (React + MUI) and backend APIs (Node.js + Express), ensuring maintainable, scalable code.";
+    if (has(q, "next.js", "nextjs")) return "Shashidhar works with **Next.js**. This portfolio is built with Next.js, TypeScript, and Tailwind CSS.";
+    if (has(q, "javascript")) return "**JavaScript (ES6+)** is one of Shashidhar's core languages, alongside TypeScript. He uses it across React and Vue frontends and Node.js backends.";
+    return null;
+}
+
+// Order matters: narrower topics first, since "work" and "experience" show up in many questions.
+function matchBroadTopic(q: string): string | null {
+    if (has(q, 'how many years', 'how long', 'years of experience', 'total experience'))
+        return "Shashidhar has **5+ years** of software development experience, since December 2021. Before that, he worked about 3 years in technical support.";
+
+    if (has(q, 'resume', 'cv', 'download'))
+        return "You can download Shashidhar's resume with the **Download CV** button at the top of this page.";
+
+    if (has(q, 'contact', 'email', 'hire', 'hiring', 'reach', 'call', 'phone', 'available', 'availability'))
+        return "Shashidhar is open to new opportunities! You can reach him at shashidharnaik8@gmail.com or via the Contact section on this page, connect on LinkedIn: linkedin.com/in/shashidhar-naik-aab5b512a, or check his GitHub: github.com/shashi089";
+
+    if (has(q, 'github', 'linkedin', 'npmjs', 'social', 'profile'))
+        return "Find Shashidhar online: **GitHub** → github.com/shashi089 | **LinkedIn** → linkedin.com/in/shashidhar-naik-aab5b512a | **NPM** → npmjs.com/~shashidharlbs";
+
+    if (has(q, 'education', 'educational', 'degree', 'college', 'university', 'study', 'studied', 'qualification')) {
         const eduList = educationData.map(e => `**${e.degree}** from ${e.school} (${e.year})`).join(' | ');
         return `Shashidhar's education: ${eduList}. His engineering background in Electronics & Communication laid the foundation for his transition into software development.`;
     }
 
-    // ── Contact / Hire ─────────────────────────────────────────────────
-    if (lowerInput.includes('contact') || lowerInput.includes('email') || lowerInput.includes('hire') || lowerInput.includes('reach') || lowerInput.includes('call') || lowerInput.includes('available')) {
-        return "Shashidhar is open to new opportunities! You can reach him via the Contact section on this portfolio, connect on LinkedIn: linkedin.com/in/shashidhar-naik-aab5b512a, or check his GitHub: github.com/shashi089";
-    }
+    if (has(q, 'project', 'built', 'portfolio', 'case study', 'case studies', 'work sample'))
+        return "Shashidhar has built 7 major projects: 1) **Warehouse Management System (WMS)** – enterprise IIoT solution, 2) **Stock Automation Platform** – real-time trading system, 3) **IIoT Monitoring Dashboard** – machine health analytics, 4) **QR Layout Designer & Libraries** – open-source NPM tools, 5) **E-Commerce Application** – responsive shopping platform, 6) **HR Management System (HRMS)** – employee & payroll management, 7) **Data Viz Charts** – SvelteKit app for charting CSV/Excel files. Which one would you like to explore?";
 
-    // ── Resume / CV ────────────────────────────────────────────────────
-    if (lowerInput.includes('resume') || lowerInput.includes('cv') || lowerInput.includes('download')) {
-        return "You can download Shashidhar's latest resume (Shashidhar_Naik_2025.pdf) from the navigation bar or the Contact section of this portfolio.";
-    }
+    if (has(q, 'skill', 'tech', 'technology', 'technologies', 'stack', 'language', 'framework', 'tool'))
+        return `Shashidhar's full tech stack: **Frontend**: ${skillsData.frontend.join(', ')} | **Backend & APIs**: ${skillsData.backend.join(', ')} | **Database & Cloud**: ${skillsData.database.join(', ')} | **Tools & Concepts**: ${skillsData.tools.join(', ')}`;
 
-    // ── Social Links ───────────────────────────────────────────────────
-    if (lowerInput.includes('github') || lowerInput.includes('linkedin') || lowerInput.includes('npmjs') || lowerInput.includes('social') || lowerInput.includes('profile')) {
-        return "Find Shashidhar online: **GitHub** → github.com/shashi089 | **LinkedIn** → linkedin.com/in/shashidhar-naik-aab5b512a | **NPM** → npmjs.com/~shashidharlbs";
-    }
+    if (has(q, 'experience', 'history', 'career', 'work', 'worked', 'working', 'job', 'background'))
+        return "Shashidhar has **5+ years** in software development. His career: **Software Engineer II** at Cymbeline Innovation (Feb 2025–Present) → **Software Engineer I** at Cymbeline (Feb 2024–Jan 2025) → **Software Developer** at Flyers Soft (2023–2024) → **Software Developer** at Triofi Technologies (2021–2022). Before that, he was an **Assistant Team Lead** at Vindhya e-infomedia (2019–2020) and a **Technical Support Engineer** at Microsys (2017–2018).";
 
-    // ── Why Hire ───────────────────────────────────────────────────────
-    if (lowerInput.includes('why hire') || lowerInput.includes('strength') || lowerInput.includes('value') || lowerInput.includes('best at') || lowerInput.includes('why you')) {
-        return "You should hire Shashidhar because he brings a rare blend of **architectural vision** and hands-on execution. He doesn't just write code — he builds scalable, maintainable systems that drive business value, from leading enterprise WMS projects to publishing open-source tools used by the community. He's also a strong team player and mentor.";
-    }
+    return null;
+}
 
-    // ── Default fallback ───────────────────────────────────────────────
-    return "I'm still learning! Try asking about 'Experience', 'Projects', 'Tech Stack', 'Open Source', 'Education', or something specific like 'Tell me about the WMS project' or 'What is qrlayout-ui?'";
+// Runs last, so "tell me about your projects" reaches the projects answer instead of this one.
+function matchBio(q: string): string | null {
+    if (!has(q, 'yourself', 'introduce', 'introduction', 'intro', 'bio', 'shashi', 'shashidhar') && !/\babout (you|him)\b/.test(q)) return null;
+    return "Shashidhar is a **Software Engineer II** with 5+ years of experience building scalable, enterprise-grade web applications. He currently leads frontend delivery for an enterprise WMS. His journey began in technical support before transitioning into full-stack development. He is also an active open-source contributor, having published **qrlayout-core**, **qrlayout-ui**, and **env-drift-check** on NPM.";
+}
+
+// ── Response generator (outside component — uses only module-level data) ───────
+function generateResponse(input: string): string {
+    const q = input.toLowerCase();
+    return (
+        matchAssistantQuestion(q) ??
+        matchRecruiterQuestion(q) ??
+        matchOpenSource(q) ??
+        matchSpecificEntity(q) ??
+        matchSpecificSkill(q) ??
+        matchBroadTopic(q) ??
+        matchBio(q) ??
+        `I don't have an answer for that. I can answer questions about: **experience**, **projects**, **skills**, **open source**, **education**, **location**, and **contact details**. For anything else, email Shashidhar at ${CONTACT_EMAIL}.`
+    );
 }
 
 // ── Component ──────────────────────────────────────────────────────────────────
@@ -372,7 +408,7 @@ const PortfolioAssistant = () => {
         {
             id: nextMsgId(),
             type: 'bot',
-            text: "Hi there! I'm Shashidhar's AI Assistant. Ask me anything about his WMS expertise, React/Next.js skills, open-source packages, or professional background!",
+            text: "Hi there! I'm Shashidhar's Portfolio Assistant. Ask me about his WMS expertise, React/Next.js skills, open-source packages, or professional background!",
             timestamp: new Date()
         }
     ]);
@@ -479,7 +515,7 @@ const PortfolioAssistant = () => {
                                     <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-slate-900 rounded-full"></span>
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-slate-100">Assistant</h3>
+                                    <h3 className="font-bold text-slate-100">Portfolio Assistant</h3>
                                     <p className="text-xs text-violet-400 flex items-center gap-1">
                                         <Sparkles className="w-3 h-3" /> Online
                                     </p>
@@ -552,7 +588,7 @@ const PortfolioAssistant = () => {
                                     type="text"
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
-                                    placeholder="Ask me anything..."
+                                    placeholder="Ask about skills, projects..."
                                     className="flex-1 bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-violet-500/50 transition-colors placeholder:text-slate-600"
                                 />
                                 <button

@@ -6,8 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
             url: 'https://shashidhar-portfolio.netlify.app',
-            lastModified: new Date('2025-06-27'),
-            changeFrequency: 'weekly',
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
             priority: 1,
         },
     ]

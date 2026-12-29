@@ -73,10 +73,9 @@ const Footer = () => {
                     </p>
                 </div>
 
-                {/* SEO: Hidden but accessible description for crawlers */}
-                <p className="sr-only">
+                <p className="mt-6 text-center text-slate-500 text-sm">
                     Shashidhar Naik is a Full Stack Developer based in Bangalore, India.
-                    Specializing in React, Next.js, Node.js, TypeScript, and enterprise web application development.
+                    Specializing in React, Next.js, Node.js, TypeScript, Svelte, and enterprise web application development.
                 </p>
             </div>
         </footer>
